@@ -1,0 +1,10 @@
+TITLE, "PostgreSQL 拡張特化 ネイティブ SQL サンプル (EXPLAIN ANALYZE / 統計)"
+; PostgreSQL 固有の実行計画取得およびテーブル統計照会を直接送信
+COMMAND, "PG_NATIVE_DIAG"
+,PARAM, "PROFILE_NAME"
+,SEQUENCE, 010, Param_Set, "PROFILE_NAME", "MES_PostgreSQL"
+,SEQUENCE, 020, Db_Open, "$PROFILE_NAME$"
+,SEQUENCE, 030, Db_NativeSql, "postgresql", "SELECT version();", "Scalar"
+,SEQUENCE, 040, Db_NativeSql, "postgresql", "EXPLAIN ANALYZE SELECT * FROM qc_inspections LIMIT 50;", "Query"
+,SEQUENCE, 050, Db_Close
+,SEQUENCE, 060, Exit
