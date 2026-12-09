@@ -1,10 +1,10 @@
 ﻿COMMAND, "DB_PostgreSQL", "RESULT"
 ; PostgreSQL 16 ロット管理・ON CONFLICT UPSERT 検証
-,PARAM, PROFILE, Text, "接続プロファイル", "Profile_PostgreSQL"
+,PARAM, PROFILE, Text, "接続プロファイル", "QC_PostgreSQL_Prod"
 ,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
 ,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
-,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "Sheet1!B5:E5", "Sheet1!B6:E6", "ON"
 ,SEQUENCE, 040, Db_Commit, "default"
 ,SEQUENCE, 050, Db_SelectToRange, "SELECT lot_no, part_no, qty FROM lot_master LIMIT 10", "A10"
 ,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "20"
