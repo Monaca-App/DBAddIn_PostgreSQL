@@ -1,7 +1,13 @@
+; ==============================================================================
+; DB Macro Script: PostgreSQL_NativeSql_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 TITLE, "PostgreSQL 拡張特化 ネイティブ SQL サンプル (EXPLAIN ANALYZE / 統計)"
 ; PostgreSQL 固有の実行計画取得およびテーブル統計照会を直接送信
 COMMAND, "PG_NATIVE_DIAG"
 ,PARAM, PROFILE_NAME, Text, "接続プロファイル名", "QC_PostgreSQL_Prod"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE_NAME$"
 ,SEQUENCE, 020, Db_NativeSql, "postgresql", "SELECT version();", "Scalar"
 ,SEQUENCE, 030, Db_NativeSql, "postgresql", "EXPLAIN ANALYZE SELECT * FROM qc_inspections LIMIT 50;", "Query"
